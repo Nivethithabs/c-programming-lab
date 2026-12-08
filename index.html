@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="C Programming Lab practical record — programs 16 to 30">
+<title>C Programming Lab | Practical Record</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e7ebf2;--blue:#3867e8;--blue2:#edf2ff;--navy:#101a2d;--green:#12805c;--shadow:0 8px 30px rgba(20,35,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input{font:inherit}.top{background:var(--navy);color:#fff;padding:24px max(22px,calc((100% - 1120px)/2)) 30px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:11px;background:#315fe0;display:grid;place-items:center;font-weight:800;font-size:18px}
+.hero{max-width:1120px;margin:24px auto 0}.eyebrow{color:#aebde0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0}.hero p{margin:0;color:#bdc8dc}
+.wrap{max-width:1120px;margin:26px auto;padding:0 20px 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.panel,.practical-card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 19px}.stat strong{display:block;font-size:25px;line-height:1.2}.stat span{font-size:13px;color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 14px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:20px}.search{position:relative;flex:1;max-width:390px}.search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3867e81c}.search span{position:absolute;left:14px;top:8px;color:#8a94a8;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.practical-card{padding:17px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:.18s;border:1px solid var(--line);text-align:left;width:100%;color:inherit}.practical-card:hover{transform:translateY(-2px);border-color:#c5d2ff;box-shadow:0 10px 28px rgba(35,70,150,.1)}.num{width:43px;height:43px;flex:none;border-radius:11px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800}.card-title{font-weight:650}.card-sub{font-size:12px;color:var(--muted);margin-top:2px}.arrow{margin-left:auto;color:#9aa4b6;font-size:20px}
+.footer{text-align:center;color:#8a93a5;font-size:12px;margin-top:30px}
+.detail{display:none}.detail.active{display:block}.listing.hidden{display:none}.back{border:0;background:transparent;color:var(--blue);font-weight:700;padding:8px 0;cursor:pointer}.detail-head{display:flex;gap:14px;align-items:flex-start;margin:10px 0 18px}.detail-head h2{margin:0;font-size:25px;line-height:1.3}.detail-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.pill{font-size:12px;background:var(--blue2);color:var(--blue);padding:5px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.maincol,.sidecol{display:grid;gap:14px;align-content:start}.panel{padding:20px}.panel h3{margin:0 0 11px;font-size:16px}.panel p{margin:0;color:#475467}.code-wrap{position:relative;background:#111827;border-radius:11px;overflow:hidden}.codebar{display:flex;justify-content:space-between;align-items:center;color:#cbd5e1;background:#1b2638;padding:9px 14px;font-size:12px}.codebar button,.action{border:1px solid #3a4659;background:#263449;color:#fff;padding:6px 11px;border-radius:7px;cursor:pointer;font-size:12px}.code-wrap pre{margin:0;padding:17px;overflow:auto;color:#e5edf9;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.output{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:13px;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;color:#344054}.steps{padding-left:20px;margin:0;color:#475467}.steps li{margin:5px 0}.sidecol .panel{position:relative}.actions{display:grid;gap:9px}.action{background:#fff;color:var(--ink);border-color:var(--line);padding:10px;text-align:center;font-weight:650}.action.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.content{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.hero{margin-top:18px}.top{padding-bottom:25px}}
+@media print{body{background:#fff}.top,.listing,.back,.sidecol,.codebar button{display:none!important}.wrap{max-width:none;margin:0;padding:0}.detail{display:block!important}.content{display:block}.panel{box-shadow:none;break-inside:avoid;border:1px solid #ddd;margin-bottom:12px}.code-wrap pre{white-space:pre-wrap;color:#111;background:#fff}.code-wrap{background:#fff;border:1px solid #ddd}.codebar{background:#eee;color:#111}.detail-head{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">&lt;/&gt;</div><span>C PROGRAMMING LAB</span></div>
+ <div class="hero"><div class="eyebrow">Practical record · Programs 16–30</div><h1>C Programming Practicals</h1><p>Explore programs, understand the logic, and keep your lab record ready.</p></div>
+</header>
+<main class="wrap">
+ <section class="listing" id="listing">
+  <div class="stats">
+   <div class="stat"><strong>15</strong><span>Total practicals</span></div>
+   <div class="stat"><strong>16–30</strong><span>Practical numbers</span></div>
+   <div class="stat"><strong>C</strong><span>Programming language</span></div>
+  </div>
+  <div class="toolbar"><h2>Practical Programs</h2><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search by number or topic..." aria-label="Search practicals"></label></div>
+  <div class="grid" id="cards"></div>
+  <div class="footer">C Programming Lab · Practical Record</div>
+ </section>
+ <section class="detail" id="detail">
+  <button class="back" id="back">← Back to all practicals</button>
+  <div class="detail-head"><div class="num" id="dnum"></div><div style="flex:1"><h2 id="dtitle"></h2><p id="dmeta">C Programming · Practical record</p></div><span class="pill">Practical</span></div>
+  <div class="content">
+   <div class="maincol">
+    <article class="panel"><h3>Aim</h3><p id="aim"></p></article>
+    <article class="panel"><h3>Theory</h3><p id="theory"></p></article>
+    <article class="panel"><h3>Program</h3><div class="code-wrap"><div class="codebar"><span>C source code</span><button id="copy">Copy code</button></div><pre><code id="code"></code></pre></div></article>
+    <article class="panel"><h3>Sample Output</h3><div class="output" id="output"></div></article>
+    <article class="panel"><h3>Algorithm</h3><ol class="steps" id="algorithm"></ol></article>
+    <article class="panel"><h3>Conclusion</h3><p id="conclusion"></p></article>
+   </div>
+   <aside class="sidecol">
+    <div class="panel"><h3>Practical details</h3><p style="font-size:13px">Language: C<br>Type: Programming practical<br>Number: <b id="side-num"></b></p></div>
+    <div class="panel"><h3>Actions</h3><div class="actions"><button class="action primary" id="print">Print / Save PDF</button><button class="action" id="copy2">Copy program</button></div></div>
+    <div class="panel"><h3>Note</h3><p style="font-size:13px">You can use your browser's Print option and select “Save as PDF” to save this practical.</p></div>
+   </aside>
+  </div>
+ </section>
+</main>
+<script>
+const practicals = [
+{n:16,t:"Check whether a string is a palindrome using a function",aim:"To write a C program that checks whether an entered string is a palindrome using a user-defined function.",code:`#include <stdio.h>
+#include <string.h>
+
+int isPalindrome(char str[]) {
+    int i, len = strlen(str);
+    for (i = 0; i < len / 2; i++) {
+        if (str[i] != str[len - i - 1])
+            return 0;
+    }
+    return 1;
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%99s", str);
+
+    if (isPalindrome(str))
+        printf("%s is a palindrome.\\\\n", str);
+    else
+        printf("%s is not a palindrome.\\\\n", str);
+
+    return 0;
+}`,out:"Enter a string: madam\\nmadam is a palindrome.",steps:["Start the program.","Read a string from the user.","Pass the string to the isPalindrome() function.","Compare characters from the beginning and end.","Display whether the string is a palindrome.","Stop."],con:"The program successfully checks whether a string is a palindrome using a user-defined function."},
+{n:17,t:"Display a simple menu and perform the selected operation using conditional statements",aim:"To create a simple menu and execute the operation selected by the user using if-else conditional statements.",code:`#include <stdio.h>
+
+int main() {
+    int choice, a, b;
+
+    printf("1. Add\\\\n2. Subtract\\\\n3. Multiply\\\\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    printf("Enter two numbers: ");
+    scanf("%d%d", &a, &b);
+
+    if (choice == 1)
+        printf("Result = %d\\\\n", a + b);
+    else if (choice == 2)
+        printf("Result = %d\\\\n", a - b);
+    else if (choice == 3)
+        printf("Result = %d\\\\n", a * b);
+    else
+        printf("Invalid choice\\\\n");
+
+    return 0;
+}`,out:"1. Add\\n2. Subtract\\n3. Multiply\\nEnter your choice: 1\\nEnter two numbers: 12 5\\nResult = 17",steps:["Display the available menu options.","Read the user's choice.","Read two numbers.","Use if-else statements to perform the selected operation.","Display the result or an invalid-choice message."],con:"The program performs the selected menu operation using conditional statements."},
+{n:18,t:"Display the integers from 1 to 100 using a loop",aim:"To write a C program that displays integers from 1 to 100 using a loop.",code:`#include <stdio.h>
+
+int main() {
+    int i;
+
+    for (i = 1; i <= 100; i++) {
+        printf("%d ", i);
+    }
+
+    return 0;
+}`,out:"1 2 3 4 5 6 7 8 9 10 ... 98 99 100",steps:["Start the program.","Initialize the loop variable i to 1.","Repeat while i is less than or equal to 100.","Print i and increment it by 1.","Stop when the condition becomes false."],con:"The program displays all integers from 1 to 100 using a for loop."},
+{n:19,t:"Print a square pattern of stars for N rows and columns",aim:"To print a square pattern of stars using nested for loops.",code:`#include <stdio.h>
+
+int main() {
+    int n, i, j;
+
+    printf("Enter number of rows/columns: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= n; j++) {
+            printf("* ");
+        }
+        printf("\\\\n");
+    }
+
+    return 0;
+}`,out:"Enter number of rows/columns: 4\\n* * * *\\n* * * *\\n* * * *\\n* * * *",steps:["Read the value of N.","Run the outer loop N times for rows.","For each row, run the inner loop N times for columns.","Print a star in each column.","Move to the next line after each row."],con:"The program prints a square star pattern of N rows and N columns."},
+{n:20,t:"Calculate factorial of a number using recursion",aim:"To calculate the factorial of a non-negative integer using a recursive function.",code:`#include <stdio.h>
+
+long long factorial(int n) {
+    if (n <= 1)
+        return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int n;
+
+    printf("Enter a non-negative number: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+        printf("Factorial is not defined for negative numbers.\\\\n");
+    else
+        printf("Factorial = %lld\\\\n", factorial(n));
+
+    return 0;
+}`,out:"Enter a non-negative number: 5\\nFactorial = 120",steps:["Read a non-negative integer.","Call factorial(n).","If n is 0 or 1, return 1 (base case).","Otherwise return n multiplied by factorial(n-1).","Display the result."],con:"The program calculates the factorial of a number using recursion."},
+{n:21,t:"Determine whether a number is positive, negative, or zero",aim:"To identify whether a number entered by the user is positive, negative, or zero.",code:`#include <stdio.h>
+
+int main() {
+    int num;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num > 0)
+        printf("Positive number\\\\n");
+    else if (num < 0)
+        printf("Negative number\\\\n");
+    else
+        printf("Zero\\\\n");
+
+    return 0;
+}`,out:"Enter a number: -8\\nNegative number",steps:["Read an integer from the user.","Check whether the number is greater than zero.","If not, check whether it is less than zero.","Otherwise, the number is zero.","Display the result."],con:"The program determines whether the entered number is positive, negative, or zero."},
+{n:22,t:"Check whether an entered number is even or odd",aim:"To check whether a number is even or odd using the modulus operator.",code:`#include <stdio.h>
+
+int main() {
+    int num;
+
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if (num % 2 == 0)
+        printf("Even number\\\\n");
+    else
+        printf("Odd number\\\\n");
+
+    return 0;
+}`,out:"Enter a number: 17\\nOdd number",steps:["Read an integer.","Find the remainder when the number is divided by 2.","If the remainder is zero, it is even.","Otherwise, it is odd.","Display the result."],con:"The program checks whether the entered number is even or odd."},
+{n:23,t:"Perform arithmetic operations on two numbers using switch",aim:"To create a menu-driven program that performs arithmetic operations on two numbers using switch-case.",code:`#include <stdio.h>
+
+int main() {
+    int choice;
+    float a, b;
+
+    printf("1. Addition\\\\n2. Subtraction\\\\n");
+    printf("3. Multiplication\\\\n4. Division\\\\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    printf("Enter two numbers: ");
+    scanf("%f%f", &a, &b);
+
+    switch (choice) {
+        case 1: printf("Result = %.2f\\\\n", a + b); break;
+        case 2: printf("Result = %.2f\\\\n", a - b); break;
+        case 3: printf("Result = %.2f\\\\n", a * b); break;
+        case 4:
+            if (b != 0)
+                printf("Result = %.2f\\\\n", a / b);
+            else
+                printf("Division by zero is not allowed.\\\\n");
+            break;
+        default: printf("Invalid choice\\\\n");
+    }
+
+    return 0;
+}`,out:"1. Addition\\n2. Subtraction\\n3. Multiplication\\n4. Division\\nEnter your choice: 1\\nEnter two numbers: 10 5\\nResult = 15.00",steps:["Display the arithmetic menu.","Read the user's choice and two numbers.","Use switch to select the operation.","Perform the selected operation; check for division by zero.","Display the result."],con:"The program performs arithmetic operations using a menu-driven switch statement."},
+{n:24,t:"Print a centred pyramid pattern of stars using nested loops",aim:"To print a centred pyramid star pattern using nested loops.",code:`#include <stdio.h>
+
+int main() {
+    int n, i, j;
+
+    printf("Enter number of rows: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= n - i; j++)
+            printf(" ");
+        for (j = 1; j <= 2 * i - 1; j++)
+            printf("*");
+        printf("\\\\n");
+    }
+
+    return 0;
+}`,out:"Enter number of rows: 4\\n   *\\n  ***\\n *****\\n*******",steps:["Read the number of rows N.","For each row, print N-i leading spaces.","Print 2*i-1 stars.","Move to the next line.","Repeat until N rows are printed."],con:"The program prints a centred pyramid pattern using nested loops."},
+{n:25,t:"Print an inverted triangle pattern using stars and nested loops",aim:"To print an inverted right-angled triangle pattern using nested loops.",code:`#include <stdio.h>
+
+int main() {
+    int n, i, j;
+
+    printf("Enter number of rows: ");
+    scanf("%d", &n);
+
+    for (i = n; i >= 1; i--) {
+        for (j = 1; j <= i; j++) {
+            printf("* ");
+        }
+        printf("\\\\n");
+    }
+
+    return 0;
+}`,out:"Enter number of rows: 5\\n* * * * *\\n* * * *\\n* * *\\n* *\\n*",steps:["Read the number of rows N.","Start the outer loop at N and decrease to 1.","For each row, print i stars using the inner loop.","Move to the next line after each row."],con:"The program prints an inverted triangle star pattern using nested loops."},
+{n:26,t:"Count the number of digits in an integer",aim:"To count the number of digits in an integer using a loop.",code:`#include <stdio.h>
+
+int main() {
+    int num, count = 0;
+
+    printf("Enter an integer: ");
+    scanf("%d", &num);
+
+    if (num == 0) {
+        count = 1;
+    } else {
+        while (num != 0) {
+            count++;
+            num /= 10;
+        }
+    }
+
+    printf("Number of digits = %d\\\\n", count);
+    return 0;
+}`,out:"Enter an integer: 58321\\nNumber of digits = 5",steps:["Read an integer.","If the number is zero, set the count to 1.","Otherwise, repeatedly divide the number by 10.","Increase the count after each division.","Display the digit count."],con:"The program counts the digits in an integer using a while loop."},
+{n:27,t:"Display the main diagonal elements and their sum in a square matrix",aim:"To display the main diagonal elements of a square matrix and calculate their sum.",code:`#include <stdio.h>
+
+int main() {
+    int a[10][10], n, i, j, sum = 0;
+
+    printf("Enter order of square matrix: ");
+    scanf("%d", &n);
+
+    printf("Enter matrix elements:\\\\n");
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Main diagonal elements: ");
+    for (i = 0; i < n; i++) {
+        printf("%d ", a[i][i]);
+        sum += a[i][i];
+    }
+
+    printf("\\\\nSum of main diagonal = %d\\\\n", sum);
+    return 0;
+}`,out:"Enter order of square matrix: 3\\nEnter matrix elements:\\n1 2 3\\n4 5 6\\n7 8 9\\nMain diagonal elements: 1 5 9\\nSum of main diagonal = 15",steps:["Read the order N of the square matrix.","Read all N×N matrix elements.","Access main diagonal elements using a[i][i].","Display each diagonal element and add it to sum.","Display the sum."],con:"The program displays the main diagonal elements of a square matrix and calculates their sum."},
+{n:28,t:"Define and call a user-defined function to add two numbers",aim:"To define and call a user-defined function that returns the sum of two numbers.",code:`#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int x, y, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d%d", &x, &y);
+
+    sum = add(x, y);
+    printf("Sum = %d\\\\n", sum);
+
+    return 0;
+}`,out:"Enter two numbers: 12 8\\nSum = 20",steps:["Define the add() function with two integer parameters.","Read two numbers in main().","Call add() by passing the two numbers.","Store the returned value in sum.","Display the sum."],con:"The program adds two numbers using a user-defined function."},
+{n:29,t:"Find the largest and smallest elements in a one-dimensional array",aim:"To find the largest and smallest elements in a one-dimensional array.",code:`#include <stdio.h>
+
+int main() {
+    int a[100], n, i, largest, smallest;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    if (n < 1 || n > 100) {
+        printf("Invalid array size\\\\n");
+        return 0;
+    }
+
+    printf("Enter array elements: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    largest = smallest = a[0];
+
+    for (i = 1; i < n; i++) {
+        if (a[i] > largest) largest = a[i];
+        if (a[i] < smallest) smallest = a[i];
+    }
+
+    printf("Largest = %d\\\\n", largest);
+    printf("Smallest = %d\\\\n", smallest);
+    return 0;
+}`,out:"Enter number of elements: 5\\nEnter array elements: 12 4 25 7 9\\nLargest = 25\\nSmallest = 4",steps:["Read the number of array elements and validate the size.","Read all array elements.","Initialize largest and smallest with the first element.","Compare each remaining element with both values.","Display the largest and smallest elements."],con:"The program finds the largest and smallest elements in a one-dimensional array."},
+{n:30,t:"Calculate the sum of first N natural numbers using recursion",aim:"To calculate the sum of the first N natural numbers using a recursive function.",code:`#include <stdio.h>
+
+int sumNatural(int n) {
+    if (n <= 0)
+        return 0;
+    return n + sumNatural(n - 1);
+}
+
+int main() {
+    int n;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+        printf("Please enter a non-negative integer.\\\\n");
+    else
+        printf("Sum = %d\\\\n", sumNatural(n));
+
+    return 0;
+}`,out:"Enter a positive integer: 5\\nSum = 15",steps:["Read a non-negative integer N.","Call sumNatural(N).","If N is zero, return zero (base case).","Otherwise return N + sumNatural(N-1).","Display the calculated sum."],con:"The program calculates the sum of the first N natural numbers using recursion."}
+];
+
+const theoryText = {
+16: "A palindrome is a string that reads the same from left to right and right to left, such as MADAM. In C, a string is stored as a character array ending with the null character ('\\\\0'). A user-defined function can compare characters at matching positions from the two ends of the string. If all corresponding characters match, the string is a palindrome.",
+17: "Conditional statements allow a program to make decisions based on a condition. The if, else-if and else statements are used to select one operation from a menu. The program checks the user's choice and executes the matching block of statements.",
+18: 'A loop is used to execute a statement repeatedly. The for loop has three parts: initialization, condition and update. By starting the counter at 1 and continuing while it is less than or equal to 100, the program displays every integer in that range.',
+19: 'A nested loop is a loop placed inside another loop. The outer loop controls the rows and the inner loop controls the columns. Printing a star during each inner-loop iteration produces a rectangular arrangement; using the same number of rows and columns creates a square.',
+20: 'Recursion is a technique in which a function calls itself to solve a smaller version of a problem. Factorial is defined as n multiplied by the factorial of n-1, with 0! and 1! equal to 1. This stopping condition is called the base case and prevents infinite function calls.',
+21: 'An integer can be positive, negative or zero. These cases can be identified by comparing the number with zero. The if-else-if structure checks the conditions in order and executes the appropriate statement.',
+22: 'The modulus operator (%) gives the remainder after integer division. An integer is even when its remainder after division by 2 is zero; otherwise, it is odd. An if-else statement is used to display the result.',
+23: 'The switch statement selects one block of code from several alternatives based on the value of an expression. Each case represents an arithmetic operation, and break prevents execution from continuing into the next case. Division also requires checking that the second number is not zero.',
+24: 'A centred pyramid is formed using spaces followed by stars on each row. The number of leading spaces decreases as the row number increases, while the number of stars follows the sequence 1, 3, 5 and so on. Nested loops control the spaces and stars separately.',
+25: 'An inverted triangle pattern can be generated with nested loops. The outer loop controls the rows, while the inner loop prints stars. Decreasing the inner-loop limit after each row produces a triangle that becomes shorter toward the bottom.',
+26: 'An integer can be divided repeatedly by 10 to remove its last digit. Each division reduces the number by one decimal digit, so a counter increased during each iteration gives the number of digits. Zero is a special case because it contains one digit.',
+27: 'A square matrix has the same number of rows and columns. Its main diagonal contains elements whose row and column indexes are equal, such as a[0][0], a[1][1] and a[2][2]. Adding these elements gives the main diagonal sum.',
+28: 'A user-defined function is a function written by the programmer to perform a specific task. A function can receive values through parameters and return a result to the calling function. Here, the add() function receives two integers and returns their sum.',
+29: 'A one-dimensional array stores multiple values of the same data type in consecutive memory locations. The first element can be used to initialize both the largest and smallest values. By comparing each remaining element, the program updates these values when a larger or smaller element is found.',
+30: 'Recursion solves a problem by calling the same function with a smaller input. The sum of the first N natural numbers can be expressed as N plus the sum of the first N-1 numbers. The base case is N equal to zero, for which the sum is zero.'
+};
+
+const cards = document.getElementById('cards');
+const search = document.getElementById('search');
+function renderCards(q='') {
+ const filtered = practicals.filter(p => (`${p.n} ${p.t}`).toLowerCase().includes(q.toLowerCase()));
+ cards.innerHTML = '';
+ if (!filtered.length) { cards.innerHTML='<div class="empty">No practicals found. Try another search.</div>'; return; }
+ filtered.forEach(p => {
+  const b=document.createElement('button'); b.className='practical-card'; b.type='button';
+  b.innerHTML=`<span class="num">${p.n}</span><span><span class="card-title">${p.t}</span><span class="card-sub">C Programming · Practical ${p.n}</span></span><span class="arrow">›</span>`;
+  b.addEventListener('click',()=>openPractical(p.n)); cards.appendChild(b);
+ });
+}
+function openPractical(n) {
+ const p=practicals.find(x=>x.n===n); if(!p)return;
+ document.getElementById('listing').classList.add('hidden');
+ document.getElementById('detail').classList.add('active');
+ document.getElementById('dnum').textContent=p.n;
+ document.getElementById('dtitle').textContent=p.t;
+ document.getElementById('aim').textContent=p.aim;
+ document.getElementById('theory').textContent=theoryText[p.n] || 'This practical demonstrates the use of C programming concepts to solve the given problem.';
+ document.getElementById('code').textContent=p.code;
+ document.getElementById('output').textContent=p.out;
+ document.getElementById('algorithm').innerHTML=p.steps.map(s=>`<li>${s}</li>`).join('');
+ document.getElementById('conclusion').textContent=p.con;
+ document.getElementById('side-num').textContent=p.n;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function back(){document.getElementById('detail').classList.remove('active');document.getElementById('listing').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('back').addEventListener('click',back);
+search.addEventListener('input',e=>renderCards(e.target.value));
+async function copyCode(){const text=document.getElementById('code').textContent;try{await navigator.clipboard.writeText(text);document.getElementById('copy').textContent='Copied!';setTimeout(()=>document.getElementById('copy').textContent='Copy code',1400);}catch(e){alert('Copy is unavailable in this browser. Select the code and copy it manually.');}}
+document.getElementById('copy').addEventListener('click',copyCode);
+document.getElementById('copy2').addEventListener('click',copyCode);
+document.getElementById('print').addEventListener('click',()=>window.print());
+renderCards();
+</script>
+</body>
+</html>
